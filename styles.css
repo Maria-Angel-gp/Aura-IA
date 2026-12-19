@@ -1,0 +1,270 @@
+:root {
+  color-scheme: light;
+  --background: #f4f6fa;
+  --surface: #ffffff;
+  --text: #202636;
+  --muted: #697187;
+  --border: #dce1eb;
+  --primary: #6457d3;
+  --primary-soft: #efedff;
+  --assistant: #f2f5f9;
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+.app {
+  width: min(920px, calc(100% - 32px));
+  margin: 24px auto;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 16px 48px rgb(32 38 54 / 8%);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.brand div {
+  display: grid;
+  line-height: 1.15;
+}
+
+.brand div span {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.status {
+  color: #35735a;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.chat {
+  padding: 28px 24px 24px;
+}
+
+h1 {
+  margin: 0 0 5px;
+  font-size: clamp(1.7rem, 5vw, 2.3rem);
+  line-height: 1.15;
+}
+
+.description {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+.case-control {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.cases label {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+
+#private-case:checked ~ .cases label[for="private-case"],
+#bias-case:checked ~ .cases label[for="bias-case"],
+#impact-case:checked ~ .cases label[for="impact-case"] {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.messages {
+  display: none;
+  min-height: 330px;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fbfcfe;
+}
+
+#private-case:checked ~ .private-messages,
+#bias-case:checked ~ .bias-messages,
+#impact-case:checked ~ .impact-messages {
+  display: grid;
+  align-content: start;
+}
+
+.message {
+  max-width: 82%;
+  padding: 13px 15px;
+  border-radius: 14px;
+}
+
+.author {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.message p {
+  margin: 0;
+}
+
+.user-message {
+  justify-self: end;
+  background: var(--primary-soft);
+  border: 1px solid #dad6ff;
+}
+
+.aura-message {
+  justify-self: start;
+  background: var(--assistant);
+  border: 1px solid #e4e8ef;
+}
+
+.responsible-action {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-left: 4px solid var(--primary);
+  background: #f7f7fb;
+  color: #50576b;
+  font-size: 0.86rem;
+}
+
+.composer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.composer label {
+  grid-column: 1 / -1;
+  font-weight: 700;
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 74px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font: inherit;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgb(100 87 211 / 14%);
+}
+
+button {
+  align-self: end;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+footer {
+  padding: 14px 24px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .app {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .app-header,
+  .chat {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .status {
+    display: none;
+  }
+
+  .cases {
+    grid-template-columns: 1fr;
+  }
+
+  .message {
+    max-width: 94%;
+  }
+
+  .composer {
+    grid-template-columns: 1fr;
+  }
+
+  button {
+    width: 100%;
+  }
+}

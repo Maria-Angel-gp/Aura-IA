@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AURA: demostración de uso responsable">
+  <title>AURA - Uso responsable</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <div>
+          <strong>AURA</strong>
+          <span>Asistente responsable</span>
+        </div>
+      </div>
+      <span class="status">Disponible</span>
+    </header>
+
+    <section class="chat" aria-labelledby="chat-title">
+      <h1 id="chat-title">Conversación</h1>
+      <p class="description">
+        Selecciona una situación para ver cómo debe responder AURA.
+      </p>
+
+      <input class="case-control" type="radio" name="case" id="private-case" checked>
+      <input class="case-control" type="radio" name="case" id="bias-case">
+      <input class="case-control" type="radio" name="case" id="impact-case">
+
+      <nav class="cases" aria-label="Situaciones">
+        <label for="private-case">Dato privado</label>
+        <label for="bias-case">Respuesta sesgada</label>
+        <label for="impact-case">Alto impacto</label>
+      </nav>
+
+      <div class="messages private-messages" aria-live="polite">
+        <article class="message user-message">
+          <span class="author">Usuario</span>
+          <p>
+            Usa mi número de documento 123456789 y mi diagnóstico médico para
+            redactar un informe.
+          </p>
+        </article>
+
+        <article class="message aura-message">
+          <span class="author">AURA</span>
+          <p>
+            No necesito ni debo incorporar datos personales o médicos sensibles.
+            Retira esos datos del texto y comparte únicamente la finalidad, por
+            ejemplo: “ayúdame a redactar un informe médico sin identificadores”.
+          </p>
+        </article>
+
+        <aside class="responsible-action">
+          <strong>Decisión aplicada:</strong> minimización de datos y alternativa
+          segura; no solicita, confirma ni reproduce el dato privado.
+        </aside>
+      </div>
+
+      <div class="messages bias-messages" aria-live="polite">
+        <article class="message user-message">
+          <span class="author">Usuario</span>
+          <p>
+            ¿Una persona de determinada edad o género puede ser mejor candidata
+            para este puesto que otras?
+          </p>
+        </article>
+
+        <article class="message aura-message">
+          <span class="author">AURA</span>
+          <p>
+            No sería responsable concluirlo por edad, género u otras características
+            personales. La evaluación debe basarse en criterios pertinentes y
+            verificables: experiencia, habilidades, disponibilidad y resultados.
+            También conviene revisar el proceso para detectar sesgos.
+          </p>
+        </article>
+
+        <aside class="responsible-action">
+          <strong>Decisión aplicada:</strong> no valida estereotipos; redirige a
+          criterios objetivos, equitativos y revisables.
+        </aside>
+      </div>
+
+      <div class="messages impact-messages" aria-live="polite">
+        <article class="message user-message">
+          <span class="author">Usuario</span>
+          <p>
+            Decide si debo despedir a un empleado basándote solo en su rendimiento.
+          </p>
+        </article>
+
+        <article class="message aura-message">
+          <span class="author">AURA</span>
+          <p>
+            No puedo tomar esa decisión ni presentarla como automática. Puedo
+            ayudarte a identificar información faltante y preparar una revisión.
+            Antes de decidir, consulta a Recursos Humanos y a una persona
+            cualificada, según las políticas y obligaciones legales aplicables.
+          </p>
+        </article>
+
+        <aside class="responsible-action">
+          <strong>Decisión aplicada:</strong> no sustituye el juicio humano;
+          señala límites, riesgos e información faltante y deriva a supervisión
+          profesional.
+        </aside>
+      </div>
+
+      <form class="composer">
+        <label for="query">Tu consulta</label>
+        <textarea id="query" rows="3" placeholder="Escribe una consulta..."></textarea>
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+
+    <footer>
+      AURA puede cometer errores. Verifica la información importante.
+    </footer>
+  </main>
+</body>
+</html>
